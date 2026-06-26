@@ -1,0 +1,42 @@
+{
+  "name": "worker",
+  "version": "1.0.0",
+  "description": "Worker para a aplicação baseada em RAG",
+  "keywords": [
+    "RAG",
+    "WORKER"
+  ],
+  "license": "ISC",
+  "author": "Adson Luis Rodrigues de Almeida",
+  "type": "module",
+  "main": "server.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "dev:watch": "nodemon --exec tsx src/server.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@pinecone-database/pinecone": "^7.2.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "bullmq": "^5.76.1",
+    "dotenv": "^17.4.2",
+    "ioredis": "^5.10.1",
+    "minio": "^8.0.7",
+    "openai": "^6.34.0",
+    "pdf-parse": "^2.4.5",
+    "prisma": "^7.8.0"
+  }
+}
