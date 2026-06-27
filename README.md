@@ -151,6 +151,11 @@ docker compose exec backend npm run prisma:seed
 
 Isso cria dados iniciais (tipos de usuário, usuário admin, papéis de chat e o modelo de IA padrão).
 
+O usuário inicial criado pelo seed é:
+
+- **Email:** `admin@empresa.com`
+- **Senha:** `123456@Adson`
+
 ### Cadastrar uma API key de IA (necessário para upload de documentos)
 
 O upload de documentos exige que exista **pelo menos uma API key ativa** em `tb_model_ia_key`. Caso contrário, o backend retorna um erro `400` ("nenhuma API key ativa cadastrada"). Cadastre uma key (ex.: via endpoint `POST /api/model-ia-key` ou diretamente no banco), associando-a ao modelo de IA criado no seed.
