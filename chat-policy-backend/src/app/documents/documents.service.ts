@@ -84,6 +84,18 @@ export class DocumentsService {
     return hash.digest('hex');
   }
 
+  private async ensureActiveApiKeyExists(): Promise<void> {
+    const activeApiKeyCount = await this.prisma.modelIaKey.count({
+      where: { active: true },
+    });
+
+    if (activeApiKeyCount === 0) {
+      throw new BadRequestException(
+        'Não é possível enviar o documento: nenhuma API key ativa cadastrada',
+      );
+    }
+  }
+
   private compareVersions(a: string, b: string): number {
     const partsA = a.split('.').map(Number);
     const partsB = b.split('.').map(Number);
@@ -107,6 +119,8 @@ export class DocumentsService {
   }
 
   async createDocument(file: UploadedFile, body: ServiceData<CreateDocumentDto>) {
+    await this.ensureActiveApiKeyExists();
+
     const fileHash = this.generateFileHash(file.buffer);
     const documentId = randomUUID();
     const documentVersionId = randomUUID();
@@ -194,6 +208,8 @@ export class DocumentsService {
         const newHash = this.generateFileHash(file.buffer);
 
         if(documentVersion.hash !== newHash) {
+          await this.ensureActiveApiKeyExists();
+
           await tx.documentVersion.update({
             where: { documentVersionId },
             data: { hash: newHash }
